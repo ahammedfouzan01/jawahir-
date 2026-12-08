@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-script: var(--font-caveat), "Caveat", cursive;
+
+  /* JAWAHIR poster palette — velvet maroon, burnished gold, warm cream */
+  --color-midnight: #240407;
+  --color-deepnavy: #3d0a10;
+  --color-royal: #8f1418;
+  --color-electric: #b81d22;
+  --color-sky: #f4c443;
+  --color-ice: #fdf6e6;
+  --color-mist: #fbf5ec;
+  --color-cream: #fbeecd;
+  --color-sun: #f5b01f;
+  --color-cyan: #f0b429;
+  --color-slate-ink: #2b1013;
+  --color-greytext: #7a6663;
+
+  --shadow-card: 0 1px 2px rgba(61, 10, 16, 0.06),
+    0 12px 32px -12px rgba(143, 20, 24, 0.22);
+  --shadow-lift: 0 2px 4px rgba(61, 10, 16, 0.08),
+    0 24px 48px -16px rgba(143, 20, 24, 0.3);
+
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 14s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-16px);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes glassSweep {
+    0% {
+      transform: translateX(-120%) skewX(-22deg);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translateX(240%) skewX(-22deg);
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #ffffff;
+  color: var(--color-slate-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: #1769e8;
+  color: #fff;
+}
+
+/* Elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f8efe2;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b81d22, #f5b01f);
+  border-radius: 8px;
+}
+
+/* Signature AURA multi-stop Blue Horizon color grading */
+.aura-title-grade {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f0f7ff 22%,
+    #a8d8ff 54%,
+    #499dff 80%,
+    #1769e8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 48px rgba(23, 105, 232, 0.42))
+    drop-shadow(0 2px 10px rgba(117, 195, 255, 0.22));
+}
+
+.text-gradient-blue {
+  background: linear-gradient(100deg, #75c3ff 0%, #318bff 45%, #1769e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-hero {
+  background: linear-gradient(180deg, #ffffff 15%, #bcd9ff 58%, #75c3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted sapphire liquid-glass top bar */
+.glass-topbar {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 11, 17, 0.74) 0%,
+    rgba(56, 8, 13, 0.66) 50%,
+    rgba(32, 4, 8, 0.78) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: 0 14px 40px -12px rgba(7, 20, 38, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(245, 176, 31, 0.22);
+}
+
+.glass-topbar-scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(46, 6, 10, 0.9) 0%,
+    rgba(74, 11, 17, 0.86) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 18px 46px -12px rgba(7, 20, 38, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(245, 176, 31, 0.26);
+}
+
+.glass-sheen {
+  animation: glassSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 forwards;
+}
+
+/* Inked-paper poster texture (pure CSS, no image assets) */
+.poster-paper {
+  background-color: #3d0a10;
+  background-image:
+    radial-gradient(ellipse 62% 46% at 18% 6%, rgba(168, 32, 32, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 50% at 84% 24%, rgba(120, 18, 24, 0.5) 0%, transparent 64%),
+    radial-gradient(ellipse 70% 55% at 50% 98%, rgba(20, 2, 4, 0.9) 0%, transparent 72%),
+    linear-gradient(155deg, #5a0d13 0%, #41090f 44%, #260407 100%);
+}
+/* Gold filigree hints for the Jawahir poster feel */
+.poster-filigree::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(circle 90px at 12% 22%, rgba(245, 176, 31, 0.55), transparent 70%),
+    radial-gradient(circle 60px at 88% 34%, rgba(245, 176, 31, 0.4), transparent 70%),
+    radial-gradient(circle 120px at 76% 88%, rgba(245, 176, 31, 0.3), transparent 70%);
+}
+.poster-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+.poster-crease {
+  background-image:
+    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(24deg, rgba(4, 16, 30, 0.16) 0 3px, transparent 3px 34px);
+}
+.text-cream {
+  color: var(--color-cream);
+}
+.font-script {
+  font-family: var(--font-script);
+}
+.aura-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #ffe8a3 0%, #f7c948 42%, #e8a020 74%, #c47b12 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(20, 2, 4, 0.55));
+}
+/* Poster hero title: rounded, cream, softly glowing */
+.aura-poster-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-indent: 0;
+  background: linear-gradient(178deg, #fff1b8 0%, #fbd258 34%, #f3ac1d 66%, #d6880f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 2px rgba(30, 3, 6, 0.35))
+    drop-shadow(0 22px 54px rgba(20, 2, 4, 0.55));
+}
+/* Poster title letters: rise into a perfectly straight, centred baseline */
+@keyframes auraLetterRise {
+  from {
+    opacity: 0;
+    transform: translateY(52px) scale(0.92);
+    filter: blur(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+.aura-letter {
+  display: inline-block;
+  animation: auraLetterRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center bottom;
+}
+
+/* poster wordmark used in the navbar lock-up */
+.aura-brand-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 0.95;
+  background: linear-gradient(180deg, #ffe8a3 0%, #f7c948 52%, #d99516 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Script sub-line under the poster title */
+.aura-script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  color: rgba(251, 238, 205, 0.94);
+  text-shadow: 0 6px 20px rgba(20, 2, 4, 0.45);
+}
+/* Jawahir wordmark: gold serif, poster treatment */
+.jawahir-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(178deg, #fff3c4 0%, #fbd258 40%, #f0ab1c 74%, #cf860f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 3px rgba(30, 3, 6, 0.28))
+    drop-shadow(0 20px 48px rgba(20, 2, 4, 0.5));
+}
+.bg-hero-grid {
+  background-image: linear-gradient(
+      rgba(245, 176, 31, 0.075) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(245, 176, 31, 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse 85% 68% at 50% 45%,
+    black 25%,
+    transparent 78%
+  );
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(
+    rgba(143, 20, 24, 0.18) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+}
+
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

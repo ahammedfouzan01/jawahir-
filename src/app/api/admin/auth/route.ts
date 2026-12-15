@@ -9,7 +9,7 @@ import {
   setSessionCookie,
   clearSessionCookie,
 } from "@/lib/auth";
-import { ensureSeeded } from "@/lib/seed";
+import { ensureAdminPassword, ensureSeeded } from "@/lib/seed";
 
 export const dynamic = "force-dynamic";
 
@@ -48,12 +48,25 @@ export async function POST(req: Request) {
         .limit(1);
     }
 
-    const admin = rows[0];
+    let admin = rows[0];
     if (!admin) {
       return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
     }
 
-    const ok = await bcrypt.compare(password, admin.passwordHash);
+    let ok = await bcrypt.compare(password, admin.passwordHash);
+    if (!ok && admin.username === "admin") {
+      // Rotate the primary admin off a legacy default password, then retry.
+      await ensureAdminPassword();
+      const [fresh] = await db
+        .select()
+        .from(admins)
+        .where(eq(admins.id, admin.id))
+        .limit(1);
+      if (fresh) {
+        admin = fresh;
+        ok = await bcrypt.compare(password, admin.passwordHash);
+      }
+    }
     if (!ok) {
       return NextResponse.json({ error: "Incorrect password." }, { status: 401 });
     }

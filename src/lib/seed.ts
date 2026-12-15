@@ -11,6 +11,35 @@ import {
 import { eq } from "drizzle-orm";
 import { DEFAULT_SETTINGS } from "./settings";
 
+/** Password for the primary `admin` account. */
+export const ADMIN_PASSWORD = "jawahir123";
+
+/** Earlier default admin passwords that are rotated to ADMIN_PASSWORD. */
+const LEGACY_ADMIN_PASSWORDS = ["widadfest"];
+
+/**
+ * Moves the primary admin account off a legacy default password onto
+ * ADMIN_PASSWORD. Only touches the account while it still uses an old
+ * default, so it is a no-op once the rotation has happened.
+ */
+export async function ensureAdminPassword(): Promise<void> {
+  const [admin] = await db
+    .select()
+    .from(admins)
+    .where(eq(admins.username, "admin"))
+    .limit(1);
+  if (!admin) return;
+  for (const legacy of LEGACY_ADMIN_PASSWORDS) {
+    if (await bcrypt.compare(legacy, admin.passwordHash)) {
+      await db
+        .update(admins)
+        .set({ passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10) })
+        .where(eq(admins.id, admin.id));
+      return;
+    }
+  }
+}
+
 /**
  * Official AURA program categories. These are structural (not invented festival
  * content) and everything else — events, candidates, committee, gallery,
@@ -44,7 +73,7 @@ export async function seedDatabase(): Promise<{ seeded: string[] }> {
 
   const existingAdmins = await db.select().from(admins).limit(1);
   if (existingAdmins.length === 0) {
-    const hash = await bcrypt.hash("widadfest", 10);
+    const hash = await bcrypt.hash(ADMIN_PASSWORD, 10);
     await db.insert(admins).values({
       username: "admin",
       passwordHash: hash,
